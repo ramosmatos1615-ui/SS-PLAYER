@@ -48,3 +48,19 @@ jobs:
           find ./projeto/TapScanner/android -maxdepth 3 -type f \( -name "build.gradle" -o -name "build.gradle.kts" -o -name "settings.gradle" -o -name "settings.gradle.kts" -o -name "gradle.properties" \)
           echo "=== PACKAGE FILES ==="
           find ./projeto/TapScanner -maxdepth 2 -type f \( -name "package.json" -o -name "pnpm-lock.yaml" \)
+                - name: Install project dependencies
+        working-directory: ./projeto/TapScanner
+        run: pnpm install --frozen-lockfile
+
+      - name: Build SS PLAYER APK
+        working-directory: ./projeto/TapScanner/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Upload SS PLAYER APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SS-PLAYER-APK
+          path: ./projeto/TapScanner/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
