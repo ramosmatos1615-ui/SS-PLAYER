@@ -41,9 +41,16 @@ jobs:
         run: |
           unzip -o SS-PLAYER-PROJETO.zip -d ./projeto
 
-      - name: Locate Android project
+      -       - name: Locate Android project
         run: |
           find ./projeto -name gradlew -type f
-          https://github.com/ramosmatos1615-ui/SS-PLAYER/blob/main/.github/workflows/android-apk.yml
-          
+
+      - name: Inspect project structure
+        run: |
+          echo "=== PROJECT ROOT ==="
+          ls -la ./projeto/TapScanner
+          echo "=== ANDROID FILES ==="
+          find ./projeto/TapScanner/android -maxdepth 3 -type f \( -name "build.gradle" -o -name "build.gradle.kts" -o -name "settings.gradle" -o -name "settings.gradle.kts" -o -name "gradle.properties" \)
+          echo "=== PACKAGE FILES ==="
+          find ./projeto/TapScanner -maxdepth 2 -type f \( -name "package.json" -o -name "pnpm-lock.yaml" \)
 https://github.com/ramosmatos1615-ui/SS-PLAYER/edit/main/.github/workflows/android-apk.yml?utm_source=chatgpt.com
