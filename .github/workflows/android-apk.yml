@@ -44,3 +44,5 @@ jobs:
       - name: Locate Android project
         run: |
           find ./projeto -name gradlew -type f
+          
+https://github.com/ramosmatos1615-ui/SS-PLAYER/edit/main/.github/workflows/android-apk.yml?utm_source=chatgpt.com
