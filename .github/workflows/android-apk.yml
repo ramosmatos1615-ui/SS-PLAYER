@@ -41,10 +41,6 @@ jobs:
         run: |
           unzip -o SS-PLAYER-PROJETO.zip -d ./projeto
 
-      -       - name: Locate Android project
-        run: |
-          find ./projeto -name gradlew -type f
-
       - name: Inspect project structure
         run: |
           echo "=== PROJECT ROOT ==="
