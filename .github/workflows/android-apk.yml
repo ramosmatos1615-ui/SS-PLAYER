@@ -48,7 +48,7 @@ jobs:
           find ./projeto/TapScanner/android -maxdepth 3 -type f \( -name "build.gradle" -o -name "build.gradle.kts" -o -name "settings.gradle" -o -name "settings.gradle.kts" -o -name "gradle.properties" \)
           echo "=== PACKAGE FILES ==="
           find ./projeto/TapScanner -maxdepth 2 -type f \( -name "package.json" -o -name "pnpm-lock.yaml" \)
-       - name: Install project dependencies
+      - name: Install project dependencies
         working-directory: ./projeto/TapScanner
         run: pnpm install --frozen-lockfile
 
