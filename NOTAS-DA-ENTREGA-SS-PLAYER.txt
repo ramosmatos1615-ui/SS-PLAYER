@@ -1,0 +1,45 @@
+SS PLAYER — continuação do projeto-fonte
+
+Alterações incluídas:
+1. Nome do aplicativo: SS PLAYER.
+2. Intervalo de atualização: Manual, 1h, 3h, 6h, 12h, 24h e 48h.
+3. Botão Atualizar fontes agora força a atualização mesmo no modo Manual.
+4. Atualização manual/agendada também tenta baixar e atualizar o XMLTV configurado.
+5. Se o servidor XMLTV falhar, o último EPG válido permanece salvo.
+
+Base do projeto: Expo / React Native.
+
+IMPORTANTE:
+- Esta entrega contém o projeto-fonte ZIP.
+- Não contém APK instalável compilado.
+- Compilação e testes automatizados não foram executados porque este ambiente não possui node_modules, Android SDK ou Gradle.
+- A atualização periódica funciona enquanto o aplicativo está aberto; execução confiável com o app fechado ainda requer integração nativa com WorkManager.
+- EPG/XMLTV ainda usa uma URL global configurada pelo usuário, não descoberta automática independente por playlist.
+
+
+CONTINUAÇÃO — EPG AUTOMÁTICO E INTERVALOS (19/12/2026)
+
+- Incluídos intervalos de atualização de 15 e 30 minutos, mantendo Manual e os intervalos já existentes.
+- O parser M3U identifica URL XMLTV nos atributos url-tvg, x-tvg-url e tvg-url do cabeçalho #EXTM3U.
+- Ao importar uma playlist que anuncia XMLTV, o app tenta baixar o guia imediatamente e mescla os programas ao guia existente.
+- A atualização das fontes também consulta os feeds XMLTV individuais e a URL global; falhas preservam o último guia válido.
+- O endereço XMLTV é atualizado quando uma playlist M3U remota muda seu cabeçalho.
+- Verificação de sintaxe TypeScript por transpilaçao: aprovada nos seis arquivos alterados. Casos básicos do parser executados isoladamente: aprovados.
+- Não foi possível executar Vitest/tsc integral nem compilar APK: dependências Node/pnpm e Android SDK não estão disponíveis neste ambiente.
+
+
+CONTINUAÇÃO — RETOMADA DE REPRODUÇÃO (20/12/2026)
+
+- O player agora força a gravação do ponto de reprodução ao receber eventos Android `inactive`/`background`, além do salvamento periódico de cinco em cinco segundos.
+- O progresso continua individual por item, incluindo episódios, e a retomada pergunta se o usuário deseja continuar ou começar do início.
+- A alteração foi revisada no código-fonte, mas ainda precisa de teste em aparelho e build Android.
+
+CONTINUAÇÃO — ATUALIZAÇÃO AO RETORNAR AO APP (20/12/2026)
+
+- Ao retornar ao primeiro plano, o app verifica se há fontes vencidas de acordo com o intervalo selecionado e atualiza a biblioteca sem exigir recarregamento manual.
+- Adicionado bloqueio para evitar sincronizações concorrentes entre o timer e o evento de retorno.
+- Verificação sintática TypeScript/JSX do arquivo principal: aprovada sem diagnósticos.
+- O agendamento de playlists continua dependente do app ativo; o agendador em segundo plano desta base é voltado aos feeds EPG/XMLTV. APK e testes completos continuam pendentes.
+
+ETAPA 20/12/2026 — MULTI-VIEW COM SELEÇÃO MANUAL
+A tela Multi-view foi corrigida para não iniciar automaticamente os primeiros itens do catálogo. Agora lista apenas canais ao vivo com URL direta e permite selecionar manualmente até quatro transmissões, adicionar/remover canais e visualizar quantas posições estão ocupadas. Fontes Xtream que ainda usam localizador interno não são incluídas nesta etapa. Foi realizada transpilation TSX isolada sem erros de sintaxe; ainda faltam instalação de dependências, checagem completa, testes em aparelho e compilação do APK.
