@@ -40,7 +40,6 @@ jobs:
       - name: Extract project
         run: |
           unzip -o SS-PLAYER-PROJETO.zip -d ./projeto
-
       - name: Inspect project structure
         run: |
           echo "=== PROJECT ROOT ==="
